@@ -13,13 +13,13 @@ body {
 header {
   text-align: center;
   background: #624331;
-  color: #fff;
+  color: white;
   padding: 32px 16px;
 }
 
 header small {
-  letter-spacing: 3px;
   color: #e6c78e;
+  letter-spacing: 3px;
 }
 
 h1 {
@@ -28,11 +28,11 @@ h1 {
 }
 
 header p {
-  margin: 10px;
+  margin: 10px 0;
 }
 
 main {
-  max-width: 1000px;
+  max-width: 1050px;
   margin: auto;
   padding: 20px;
 }
@@ -48,21 +48,6 @@ textarea {
   min-width: 0;
 }
 
-button {
-  background: #624331;
-  color: white;
-  cursor: pointer;
-}
-
-button:focus-visible {
-  outline: 3px solid #c5a059;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
 input,
 select,
 textarea {
@@ -70,31 +55,70 @@ textarea {
   color: #493326;
 }
 
+button {
+  background: #624331;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #c5a059;
+}
+
+.intro {
+  background: white;
+  border: 1px solid #e5d8c7;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.intro h2 {
+  margin-top: 0;
+  font-family: Georgia, serif;
+}
+
+#connection {
+  color: #765b3b;
+  font-weight: 600;
+}
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
   gap: 10px;
 }
 
 .stat {
+  padding: 15px;
   background: white;
   border: 1px solid #e5d8c7;
   border-radius: 12px;
-  padding: 15px;
+}
+
+.stat span {
+  font-size: 13px;
 }
 
 .stat strong {
   display: block;
-  font-size: 23px;
   margin-top: 5px;
+  font-size: 23px;
   overflow-wrap: anywhere;
 }
 
 progress {
+  display: block;
   width: 100%;
   height: 18px;
+  margin-top: 20px;
   accent-color: #198447;
-  margin-top: 18px;
 }
 
 .toolbar,
@@ -102,20 +126,14 @@ progress {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 15px 0;
 }
 
 .toolbar input {
   flex: 1;
 }
 
-.notice,
-footer {
-  font-size: 13px;
-  color: #756353;
-}
-
-details,
-.access {
+details {
   background: white;
   border: 1px solid #e5d8c7;
   border-radius: 12px;
@@ -123,25 +141,11 @@ details,
   overflow: hidden;
 }
 
-.access {
-  padding: 20px;
-}
-
-.access label {
-  display: grid;
-  gap: 6px;
-  margin: 10px 0;
-}
-
-.access input {
-  width: 100%;
-}
-
 summary {
   padding: 17px;
-  cursor: pointer;
-  font-weight: bold;
   background: #eee4d6;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 summary span {
@@ -151,80 +155,135 @@ summary span {
 }
 
 .item {
-  padding: 12px 16px;
   border-top: 1px solid #eee;
+  padding: 14px 16px;
+}
+
+.item-main {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
   flex-wrap: wrap;
 }
 
 .info {
   flex: 1;
-  min-width: 150px;
+  min-width: 180px;
   overflow-wrap: anywhere;
+}
+
+.info strong {
+  display: block;
+  font-size: 16px;
 }
 
 .info small {
   display: block;
   color: #756353;
-  margin-top: 4px;
+  margin-top: 5px;
   white-space: pre-wrap;
 }
 
-.yes {
+.item-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.item-buttons button {
+  font-size: 13px;
+  padding: 9px;
+}
+
+.confirmed {
   background: #198447;
   border-color: #198447;
 }
 
-.no {
+.pending {
   background: #c93636;
   border-color: #c93636;
 }
 
-.edit,
-.delete {
+.help {
+  background: #8a5baf;
+  border-color: #8a5baf;
+}
+
+.secondary {
   background: white;
   color: #624331;
-  padding: 8px;
 }
 
 .delete {
   color: #a52828;
 }
 
+.inactive {
+  opacity: .65;
+}
+
+.help-list {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #f4edf8;
+  border-radius: 8px;
+  border-left: 3px solid #8a5baf;
+}
+
+.help-list strong {
+  font-size: 13px;
+}
+
+.help-list p {
+  margin: 6px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.help-list button {
+  font-size: 12px;
+  padding: 5px 8px;
+  margin-left: 6px;
+}
+
 dialog {
+  width: min(94vw, 500px);
+  max-height: 90vh;
   border: 1px solid #d8c3a5;
   border-radius: 14px;
-  width: min(94vw, 480px);
-  max-height: 90vh;
   color: #493326;
 }
 
 dialog::backdrop {
-  background: #0007;
+  background: #0008;
 }
 
 form label {
   display: grid;
-  gap: 5px;
-  margin: 10px 0;
+  gap: 6px;
+  margin: 12px 0;
 }
 
-textarea {
-  min-height: 70px;
+form input,
+form select,
+form textarea {
+  width: 100%;
 }
 
 footer {
   text-align: center;
-  padding: 24px;
+  color: #756353;
+  font-size: 13px;
+  padding: 25px;
 }
 
 [hidden] {
   display: none !important;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
   main {
     padding: 12px;
   }
@@ -233,8 +292,16 @@ footer {
     font-size: 34px;
   }
 
-  .item .info {
-    flex-basis: 100%;
+  .item-main {
+    display: block;
+  }
+
+  .item-buttons {
+    margin-top: 12px;
+  }
+
+  .item-buttons button {
+    flex: 1;
   }
 
   .toolbar button {
