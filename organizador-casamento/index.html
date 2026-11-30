@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Nosso Casamento — Organizador compartilhado</title>
+  <title>Nosso Casamento | Organização</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase-config.js"></script>
@@ -15,7 +15,7 @@
   <header>
     <small>PLANEJAMENTO MATRIMONIAL</small>
     <h1>Nosso Casamento</h1>
-    <p>Organizando cada detalhe do grande dia</p>
+    <p>Organizando juntos cada detalhe do grande dia</p>
     <label>
       Data do casamento
       <input type="date" id="date" disabled>
@@ -24,75 +24,27 @@
   </header>
 
   <main>
-    <section class="access" id="access">
-      <h2>Acesso compartilhado</h2>
-      <p id="status">Conectando...</p>
-
-      <div id="authBox" hidden>
-        <label>
-          E-mail
-          <input type="email" id="email" autocomplete="email">
-        </label>
-        <label>
-          Senha
-          <input type="password" id="password" autocomplete="current-password">
-        </label>
-        <div class="actions">
-          <button id="login" type="button">Entrar</button>
-          <button id="signup" type="button">Criar conta</button>
-        </div>
-        <p class="notice">
-          Ao criar conta, confirme seu e-mail se o Supabase solicitar.
-        </p>
-      </div>
-
-      <div id="choiceBox" hidden>
-        <p>
-          Crie um planejamento compartilhado ou entre no casamento
-          com o código recebido.
-        </p>
-        <div class="actions">
-          <button id="create" type="button">
-            Criar casamento com meus dados deste aparelho
-          </button>
-        </div>
-        <label>
-          Código de convite
-          <input id="joinCode" placeholder="Cole o código recebido">
-        </label>
-        <button id="join" type="button">Entrar no casamento</button>
-      </div>
-
-      <div id="sessionBox" hidden>
-        <p id="sessionEmail"></p>
-        <div class="actions">
-          <button id="copyCode" type="button">
-            Copiar código para convidar
-          </button>
-          <button id="rotateCode" type="button">
-            Renovar código (responsável)
-          </button>
-          <button id="logout" type="button">Sair</button>
-        </div>
-        <p class="notice">
-          Quem possuir o código poderá participar após criar uma conta.
-          Não divulgue publicamente. Renovar o código impede novos
-          ingressos pelo código antigo, mas não remove participantes existentes.
-        </p>
-      </div>
+    <section class="intro">
+      <h2>Preparativos do casamento</h2>
+      <p>
+        Acompanhe o que já está confirmado, o que ainda falta
+        e escolha como você pode ajudar.
+      </p>
+      <p id="connection" role="status">Conectando ao planejamento...</p>
     </section>
 
     <section id="planner" hidden>
       <section class="stats" id="stats"></section>
-      <progress id="progress" max="100"></progress>
+      <progress id="progress" max="100" value="0"></progress>
       <p id="percent"></p>
 
       <section class="toolbar">
-        <input id="search" placeholder="Buscar item" aria-label="Buscar item">
-        <select id="filter" aria-label="Filtrar">
-          <option value="all">Todos</option>
+        <input id="search" placeholder="Buscar preparativo">
+        <select id="filter">
+          <option value="all">Todos os itens</option>
           <option value="yes">Confirmados</option>
           <option value="no">Pendentes</option>
+          <option value="help">Com ajuda oferecida</option>
         </select>
         <button id="add">+ Novo item</button>
         <button id="export">Exportar backup</button>
@@ -100,22 +52,16 @@
         <input type="file" id="file" accept=".json,application/json" hidden>
       </section>
 
-      <p class="notice">
-        Os dados são compartilhados entre participantes autorizados.
-        Em caso de alteração simultânea, a edição conflitante é
-        interrompida para evitar perda silenciosa de dados.
-      </p>
-
       <div id="groups"></div>
     </section>
   </main>
 
-  <dialog id="dialog">
+  <dialog id="editorDialog">
     <form id="editor">
-      <h2>Detalhes do item</h2>
+      <h2>Editar preparativo</h2>
 
-      <label>Nome
-        <input id="name" required>
+      <label>Nome do item
+        <input id="name" required maxlength="160">
       </label>
 
       <label>Categoria
@@ -126,7 +72,7 @@
         <input id="quantity" type="number" min="0" step="1">
       </label>
 
-      <label>Valor previsto total (R$)
+      <label>Valor previsto (R$)
         <input id="budget" type="number" min="0" step="0.01">
       </label>
 
@@ -135,16 +81,40 @@
       </label>
 
       <label>Observações
-        <textarea id="notes"></textarea>
+        <textarea id="notes" rows="3"></textarea>
       </label>
 
       <div class="actions">
         <button type="submit">Salvar</button>
-        <button type="button" id="cancel">Cancelar</button>
+        <button type="button" id="cancelEdit" class="secondary">Cancelar</button>
       </div>
     </form>
   </dialog>
 
-  <footer>Nosso Casamento · Planejamento dos noivos</footer>
+  <dialog id="helpDialog">
+    <form id="helpForm">
+      <h2>Vou te ajudar ❤️</h2>
+      <p id="helpItem"></p>
+
+      <label>Seu nome
+        <input id="helperName" required maxlength="80"
+               placeholder="Como podemos te chamar?">
+      </label>
+
+      <label>Como você pretende ajudar?
+        <textarea id="helperNote" rows="3"
+                  placeholder="Ex.: Vou levar 10 refrigerantes"></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="submit">Registrar minha ajuda</button>
+        <button type="button" id="cancelHelp" class="secondary">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    Feito com carinho para o grande dia dos noivos.
+  </footer>
 </body>
 </html>
