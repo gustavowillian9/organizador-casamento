@@ -1,1 +1,150 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Nosso Casamento</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><header><small>PLANEJAMENTO MATRIMONIAL</small><h1>Nosso Casamento</h1><p>Organizando cada detalhe do grande dia</p><label>Data do casamento <input type="date" id="date"></label><p id="countdown"></p></header><main><section class="stats" id="stats"></section><progress id="progress" max="100"></progress><p id="percent"></p><section class="toolbar"><input id="search" placeholder="Buscar item" aria-label="Buscar item"><select id="filter" aria-label="Filtrar"><option value="all">Todos</option><option value="yes">Confirmados</option><option value="no">Pendentes</option></select><button id="add">+ Novo item</button><button id="export">Exportar backup</button><button id="import">Importar backup</button><input type="file" id="file" accept=".json,application/json" hidden></section><p class="notice">Os dados são salvos neste navegador. Use o backup para transferir para outro aparelho. Não há sincronização automática.</p><div id="groups"></div></main><dialog id="dialog"><form id="editor"><h2>Detalhes do item</h2><label>Nome<input id="name" required></label><label>Categoria<select id="category"></select></label><label>Quantidade<input id="quantity" type="number" min="0" step="1"></label><label>Valor previsto total (R$)<input id="budget" type="number" min="0" step="0.01"></label><label>Valor pago (R$)<input id="paid" type="number" min="0" step="0.01"></label><label>Observações<textarea id="notes"></textarea></label><div class="actions"><button type="submit">Salvar</button><button type="button" id="cancel">Cancelar</button></div></form></dialog><footer>Nosso Casamento · Planejamento dos noivos</footer></body></html>
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Nosso Casamento — Organizador compartilhado</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <small>PLANEJAMENTO MATRIMONIAL</small>
+    <h1>Nosso Casamento</h1>
+    <p>Organizando cada detalhe do grande dia</p>
+    <label>
+      Data do casamento
+      <input type="date" id="date" disabled>
+    </label>
+    <p id="countdown"></p>
+  </header>
+
+  <main>
+    <section class="access" id="access">
+      <h2>Acesso compartilhado</h2>
+      <p id="status">Conectando...</p>
+
+      <div id="authBox" hidden>
+        <label>
+          E-mail
+          <input type="email" id="email" autocomplete="email">
+        </label>
+        <label>
+          Senha
+          <input type="password" id="password" autocomplete="current-password">
+        </label>
+        <div class="actions">
+          <button id="login" type="button">Entrar</button>
+          <button id="signup" type="button">Criar conta</button>
+        </div>
+        <p class="notice">
+          Ao criar conta, confirme seu e-mail se o Supabase solicitar.
+        </p>
+      </div>
+
+      <div id="choiceBox" hidden>
+        <p>
+          Crie um planejamento compartilhado ou entre no casamento
+          com o código recebido.
+        </p>
+        <div class="actions">
+          <button id="create" type="button">
+            Criar casamento com meus dados deste aparelho
+          </button>
+        </div>
+        <label>
+          Código de convite
+          <input id="joinCode" placeholder="Cole o código recebido">
+        </label>
+        <button id="join" type="button">Entrar no casamento</button>
+      </div>
+
+      <div id="sessionBox" hidden>
+        <p id="sessionEmail"></p>
+        <div class="actions">
+          <button id="copyCode" type="button">
+            Copiar código para convidar
+          </button>
+          <button id="rotateCode" type="button">
+            Renovar código (responsável)
+          </button>
+          <button id="logout" type="button">Sair</button>
+        </div>
+        <p class="notice">
+          Quem possuir o código poderá participar após criar uma conta.
+          Não divulgue publicamente. Renovar o código impede novos
+          ingressos pelo código antigo, mas não remove participantes existentes.
+        </p>
+      </div>
+    </section>
+
+    <section id="planner" hidden>
+      <section class="stats" id="stats"></section>
+      <progress id="progress" max="100"></progress>
+      <p id="percent"></p>
+
+      <section class="toolbar">
+        <input id="search" placeholder="Buscar item" aria-label="Buscar item">
+        <select id="filter" aria-label="Filtrar">
+          <option value="all">Todos</option>
+          <option value="yes">Confirmados</option>
+          <option value="no">Pendentes</option>
+        </select>
+        <button id="add">+ Novo item</button>
+        <button id="export">Exportar backup</button>
+        <button id="import">Importar backup</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </section>
+
+      <p class="notice">
+        Os dados são compartilhados entre participantes autorizados.
+        Em caso de alteração simultânea, a edição conflitante é
+        interrompida para evitar perda silenciosa de dados.
+      </p>
+
+      <div id="groups"></div>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="editor">
+      <h2>Detalhes do item</h2>
+
+      <label>Nome
+        <input id="name" required>
+      </label>
+
+      <label>Categoria
+        <select id="category"></select>
+      </label>
+
+      <label>Quantidade
+        <input id="quantity" type="number" min="0" step="1">
+      </label>
+
+      <label>Valor previsto total (R$)
+        <input id="budget" type="number" min="0" step="0.01">
+      </label>
+
+      <label>Valor pago (R$)
+        <input id="paid" type="number" min="0" step="0.01">
+      </label>
+
+      <label>Observações
+        <textarea id="notes"></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="submit">Salvar</button>
+        <button type="button" id="cancel">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>Nosso Casamento · Planejamento dos noivos</footer>
+</body>
+</html>
