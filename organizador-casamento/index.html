@@ -5,116 +5,217 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+
   <title>Nosso Casamento | Organização</title>
+
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="countdown.css">
+
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase-config.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="countdown.js"></script>
 </head>
+
 <body>
+
   <header>
     <small>PLANEJAMENTO MATRIMONIAL</small>
+
     <h1>Nosso Casamento</h1>
+
     <p>Organizando juntos cada detalhe do grande dia</p>
+
     <label>
       Data do casamento
       <input type="date" id="date" disabled>
     </label>
-    <p id="countdown"></p>
+
+    <!-- Mantido para compatibilidade com o script original -->
+    <p id="countdown" hidden></p>
+
+    <!-- NOVA CONTAGEM REGRESSIVA -->
+    <section class="wedding-countdown"
+             aria-label="Contagem regressiva para o casamento">
+
+      <p class="countdown-message" id="cdMessage">
+        Cada segundo nos aproxima do nosso grande dia ❤️
+      </p>
+
+      <div class="countdown-grid" role="timer">
+
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cdDays">000</span>
+          <span class="countdown-label">DIAS</span>
+        </div>
+
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cdHours">00</span>
+          <span class="countdown-label">HORAS</span>
+        </div>
+
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cdMinutes">00</span>
+          <span class="countdown-label">MINUTOS</span>
+        </div>
+
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cdSeconds">00</span>
+          <span class="countdown-label">SEGUNDOS</span>
+        </div>
+
+      </div>
+
+      <p class="countdown-date">
+        31 de julho de 2027 • 17h00
+      </p>
+
+      <div class="countdown-decoration" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <p class="countdown-footer" id="cdFooter">
+        Contagem regressiva para o nosso sim!
+      </p>
+
+    </section>
   </header>
 
   <main>
+
     <section class="intro">
       <h2>Preparativos do casamento</h2>
+
       <p>
         Acompanhe o que já está confirmado, o que ainda falta
         e escolha como você pode ajudar.
       </p>
-      <p id="connection" role="status">Conectando ao planejamento...</p>
+
+      <p id="connection" role="status">
+        Conectando ao planejamento...
+      </p>
     </section>
 
     <section id="planner" hidden>
+
       <section class="stats" id="stats"></section>
+
       <progress id="progress" max="100" value="0"></progress>
+
       <p id="percent"></p>
 
       <section class="toolbar">
+
         <input id="search" placeholder="Buscar preparativo">
+
         <select id="filter">
           <option value="all">Todos os itens</option>
           <option value="yes">Confirmados</option>
           <option value="no">Pendentes</option>
           <option value="help">Com ajuda oferecida</option>
         </select>
+
         <button id="add">+ Novo item</button>
         <button id="export">Exportar backup</button>
         <button id="import">Importar backup</button>
-        <input type="file" id="file" accept=".json,application/json" hidden>
+
+        <input type="file"
+               id="file"
+               accept=".json,application/json"
+               hidden>
+
       </section>
 
       <div id="groups"></div>
+
     </section>
+
   </main>
 
   <dialog id="editorDialog">
+
     <form id="editor">
+
       <h2>Editar preparativo</h2>
 
-      <label>Nome do item
+      <label>
+        Nome do item
         <input id="name" required maxlength="160">
       </label>
 
-      <label>Categoria
+      <label>
+        Categoria
         <select id="category"></select>
       </label>
 
-      <label>Quantidade
+      <label>
+        Quantidade
         <input id="quantity" type="number" min="0" step="1">
       </label>
 
-      <label>Valor previsto (R$)
+      <label>
+        Valor previsto (R$)
         <input id="budget" type="number" min="0" step="0.01">
       </label>
 
-      <label>Valor pago (R$)
+      <label>
+        Valor pago (R$)
         <input id="paid" type="number" min="0" step="0.01">
       </label>
 
-      <label>Observações
+      <label>
+        Observações
         <textarea id="notes" rows="3"></textarea>
       </label>
 
       <div class="actions">
         <button type="submit">Salvar</button>
-        <button type="button" id="cancelEdit" class="secondary">Cancelar</button>
+        <button type="button" id="cancelEdit" class="secondary">
+          Cancelar
+        </button>
       </div>
+
     </form>
+
   </dialog>
 
   <dialog id="helpDialog">
+
     <form id="helpForm">
+
       <h2>Vou te ajudar ❤️</h2>
+
       <p id="helpItem"></p>
 
-      <label>Seu nome
-        <input id="helperName" required maxlength="80"
+      <label>
+        Seu nome
+        <input id="helperName"
+               required
+               maxlength="80"
                placeholder="Como podemos te chamar?">
       </label>
 
-      <label>Como você pretende ajudar?
-        <textarea id="helperNote" rows="3"
+      <label>
+        Como você pretende ajudar?
+        <textarea id="helperNote"
+                  rows="3"
                   placeholder="Ex.: Vou levar 10 refrigerantes"></textarea>
       </label>
 
       <div class="actions">
         <button type="submit">Registrar minha ajuda</button>
-        <button type="button" id="cancelHelp" class="secondary">Cancelar</button>
+        <button type="button" id="cancelHelp" class="secondary">
+          Cancelar
+        </button>
       </div>
+
     </form>
+
   </dialog>
 
   <footer>
     Feito com carinho para o grande dia dos noivos.
   </footer>
+
 </body>
 </html>
