@@ -1,0 +1,99 @@
+
+/* ==========================================
+   CONTAGEM REGRESSIVA - NOSSO CASAMENTO
+   ========================================== */
+
+.wedding-countdown {
+  width: min(100%, 560px);
+  margin: 24px auto 6px;
+  text-align: center;
+}
+
+.countdown-message {
+  color: #f1dfce;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.countdown-unit {
+  background: #79553d;
+  border: 1px solid #a27b54;
+  border-radius: 12px;
+  padding: 18px 4px;
+  box-shadow: 0 5px 15px #00000015;
+}
+
+.countdown-value {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 5vw, 38px);
+  font-weight: bold;
+  color: #fff4df;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 7px;
+  color: #ebcfab;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.countdown-date {
+  margin-top: 20px !important;
+  color: #f3dfc6;
+  font-size: 14px;
+}
+
+.countdown-decoration {
+  width: 100%;
+  height: 5px;
+  margin-top: 17px;
+  background: #79553d;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.countdown-decoration span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #b88a55,
+    #e9c394,
+    #b88a55
+  );
+}
+
+.countdown-footer {
+  margin-top: 14px !important;
+  color: #ebcfab;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+
+  .countdown-grid {
+    gap: 6px;
+  }
+
+  .countdown-unit {
+    padding: 14px 2px;
+  }
+
+  .countdown-label {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+}
